@@ -24,10 +24,10 @@ public class MainPanel extends JXPanel {
 
     int prefWidth = 800;
     int prefHeight = 500;
+    
+    boolean isSearchActive = false;
 
     private final DataHandler dataHandler = new DataHandler();
-    
-    Properties prop = new Properties();
     
     JXButton clearButton = new JXButton("Limpar");
     JXButton addButton = new JXButton("Adicionar");
@@ -68,10 +68,6 @@ public class MainPanel extends JXPanel {
         editButton.setToolTipText("Editar contato");
         deleteButton.setToolTipText("Deletar contato selecionado");
         refreshButton.setToolTipText("Atualiza manualmente a tabela");;
-
-        clearButton.addActionListener(e -> {
-        	clearTextfields();
-        });
         
         addButton.addActionListener(e -> {
             String name = regNameTextField.getText().trim();
@@ -173,6 +169,7 @@ public class MainPanel extends JXPanel {
        
         refreshButton.addActionListener(e -> {
             updateTable();
+            isSearchActive = false;
         });
         
         regIdTextField.setBounds(10, 50, 50, 30);
@@ -232,11 +229,15 @@ public class MainPanel extends JXPanel {
                 if (e.getKeyCode() == java.awt.event.KeyEvent.VK_ENTER) {
                     String texto = searchField.getText().trim();
                     String selectedColumn = colComboBox.getSelectedItem().toString();
+                    if(!isSearchActive) {
+                    	isSearchActive = true;
+                    }
 
                     List<Contact> searchResult = new ArrayList<>();
 
                     if (selectedColumn.equals("Todos")) {
                         searchResult = dataHandler.getAllContacts();
+                        isSearchActive = false;
                     } else if (texto.isEmpty()) {
                         DialogUtils.showWarning("A barra de pesquisas deve conter um alvo!");
                         return;
@@ -287,10 +288,11 @@ public class MainPanel extends JXPanel {
         add(scrollPane);
         add(colComboBox);
         
-        updateTable();
-        Timer timer = new Timer(10000, e -> updateSystem()); //10s
-        timer.start();
-        
+        updateSystem();
+        if(!isSearchActive) {
+        	Timer timer = new Timer(10000, e -> updateSystem()); //10s
+        	timer.start();
+        }
     }
     
     private void clearTextfields() {
@@ -311,6 +313,7 @@ public class MainPanel extends JXPanel {
     
     private void updateTableWith(List<Contact> contacts) {
         tableModel.setRowCount(0);
+        isSearchActive = true;
         for (Contact c : contacts) {
             Object[] row = {
                 c.getContactId(),
@@ -323,7 +326,9 @@ public class MainPanel extends JXPanel {
     }
     
     private void updateSystem() {
-    	updateTable();
+    	if(!isSearchActive ) {
+    		updateTable();
+    	}   	
     }
 
     private void getSelectedData() {

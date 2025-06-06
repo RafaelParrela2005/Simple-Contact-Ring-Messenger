@@ -6,7 +6,7 @@ import org.jdesktop.swingx.*;
 public class MainFrame extends JXFrame {
 
     String appName = "SimpleCRM";
-    String appVersion = "v1.0";
+    String appVersion = "v1.2";
     String frameTitle = appName + " - " + appVersion;
 
     public MainFrame() {

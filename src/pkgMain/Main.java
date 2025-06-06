@@ -2,7 +2,7 @@ package pkgMain;
 
 import java.io.IOException;
 import java.net.ServerSocket;
-
+import pkgDao.DataHandler;
 import javax.swing.JOptionPane;
 import javax.swing.UIManager;
 import pkgGui.MainFrame;
@@ -24,6 +24,8 @@ public class Main {
             }
         }
     	
+    	DataHandler dataHandler = new DataHandler();
+    	dataHandler.createDataTable();
         MainFrame mainFrame = new MainFrame();
         mainFrame.setVisible(true);
     }

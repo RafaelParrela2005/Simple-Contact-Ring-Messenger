@@ -4,10 +4,33 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import pkgGui.DialogUtils;
 import pkgModel.Contact;
 
 public class DataHandler {
 
+	public void createDataTable() {
+	    String sql = """
+	        CREATE TABLE IF NOT EXISTS Contacts (
+	            id INTEGER PRIMARY KEY AUTOINCREMENT,
+	            name TEXT NOT NULL,
+	            email TEXT NOT NULL UNIQUE,
+	            telephone TEXT NOT NULL
+	        );
+	    """;
+
+	    try (Connection conn = ConnectionFactory.getConnection();
+	         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+	        stmt.execute();
+	        DialogUtils.showSuccess("O banco de dados foi verificado com sucesso!");	        
+
+	    } catch (SQLException e) {
+	    	DialogUtils.showError("Erro ao criar tabela: " + e.getMessage());
+	    }
+	}
+
+	
     public boolean addData(Contact contact) {
         String sql = "INSERT INTO Contacts (name, email, telephone) VALUES (?, ?, ?)";
 

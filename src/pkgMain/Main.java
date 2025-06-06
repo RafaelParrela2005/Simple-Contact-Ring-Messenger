@@ -1,16 +1,10 @@
 package pkgMain;
 
-import javafx.application.Application;
-import javafx.stage.Stage;
+import pkgGui.MainFrame;
 
-public class Main extends Application {
-
-    @Override
-    public void start(Stage primaryStage) {
-    	new MainFrame(primaryStage);
-    }
-
+public class Main {
     public static void main(String[] args) {
-        launch(args);
+        MainFrame mainFrame = new MainFrame();
+        mainFrame.setVisible(true);
     }
 }
